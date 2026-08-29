@@ -1,0 +1,15 @@
+# Without this file, Streamlit falls back to its own default (light) theme
+# for every native widget — tabs, dataframes, Plotly chart backgrounds,
+# sliders, selects. dashboard.py's injected CSS only styles the custom .pd-*
+# elements it defines itself, so the app rendered half dark (sidebar, cards)
+# and half light (everything Streamlit draws natively). This is the actual
+# fix, not a workaround: it sets the theme Streamlit reads at startup so the
+# whole app — native widgets included — matches the palette dashboard.py
+# already assumes.
+
+[theme]
+base = "dark"
+primaryColor = "#3fb950"
+backgroundColor = "#0e1117"
+secondaryBackgroundColor = "#161a23"
+textColor = "#e6e9ef"

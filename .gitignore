@@ -1,0 +1,50 @@
+# Claude Code / session scaffolding — not part of the project deliverable
+.claude/
+.mcp.json
+CLAUDE.md
+skills-lock.json
+
+# Working notes — planning/strategy, not the submission
+notes/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+.claude/settings.local.json
+
+# Alpaca / broker credentials
+alpaca.env
+credentials.json
+
+# Scheduled-task run logs
+logs/
+
+# Vendored Alpaca CLI binary — fetched by scripts/fetch-alpaca-cli.ps1,
+# not committed (9.5MB, and platform-specific).
+tools/*.exe
+tools/*.zip
+tools/LICENSE
+tools/README.md
+tools/checksums.txt
+
+# Deps & build
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
+.next/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+deck/sync/
+.playwright-mcp/

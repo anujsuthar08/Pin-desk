@@ -1,0 +1,30 @@
+Most agents in this hackathon just have an LLM pick a stock and buy a call. Pin Desk's different — it figures out where dealers are pinning the market, and trades that instead.
+
+Over four trading sessions before judging, direction is basically a coin flip. Most entrants are building an LLM that picks a stock and guesses. Pin Desk trades a regime instead — one that's actually there in the data.
+
+Market makers are short the options retail traders are long. So to stay hedged, they buy weakness and sell strength — and that pins price near the strikes with the heaviest open interest. That's really the whole thesis.
+
+This chart's real, by the way — SPY's actual option chain from the live account. Green bars damp price, red bars amplify it, and the flip point is where they cross. Right there, at 780 — that's today's pin.
+
+There's five stages here, and the model only gets one of them. Deterministic code builds the map and proposes the trade. The LLM can only abstain, or shrink it down. Then twelve risk gates get the final say.
+
+Here's that clamp actually working, on a real trade. The deterministic system sized two contracts. The model came back with sixty percent conviction, and cut it down to one. It can never go the other way — only smaller.
+
+Twelve gates, any one can veto. Two exist because the desk caught its own mistakes live — once trying to double a position it already held, once calling a knife-edge regime ‘decided’ when it wasn't.
+
+Every cycle checks itself against Alpaca's official CLI first — a separate process, a separate login — before it trusts its own numbers. Trading API handles orders, Market Data API pulls the chain.
+
+And this isn't simulated. Pin Desk placed a real four-leg order on Alpaca, got filled better than its limit, verified it two independent ways, and closed it back to flat — with zero human intervention.
+
+That verification, live — the desk's own run, then Alpaca's official CLI independently confirming the account, the equity, and zero open positions.
+
+This is the dashboard, running live right now.
+
+Two approved, one stood down, and we're using about twenty-five percent of the risk cap.
+
+Twelve cycles, thirteen proposals, two vetoed — that's the full history, not just a summary.
+
+Even this explanation is pulled from the same code that actually runs the desk.
+
+The competition account's funded, verified, and untouched. Trading goes live Monday. Pin Desk doesn't guess — it reads the market's own hedging pressure, and knows exactly when to just sit still.
+
