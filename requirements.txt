@@ -1,0 +1,6 @@
+# Streamlit Community Cloud reads this file, not pyproject.toml directly.
+# -e . installs the pindesk package itself (dashboard.py does `from pindesk.x
+# import y`, so the package must be importable, not just its dependencies)
+# plus the [dashboard] extra (streamlit, plotly) — one source of truth,
+# pyproject.toml, rather than a second dependency list that can drift.
+-e .[dashboard]
