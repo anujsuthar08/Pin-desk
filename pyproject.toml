@@ -11,10 +11,12 @@ dependencies = [
     "numpy>=1.26",
     "python-dotenv>=1.0",
     "groq>=1.7.0",
+    # The dashboard is a required deliverable (the demo URL), not an add-on —
+    # kept as a core dependency rather than an optional extra so it installs
+    # no matter which manifest file a deployment platform decides to read.
+    "streamlit>=1.38",
+    "plotly>=5.24",
 ]
-
-[project.optional-dependencies]
-dashboard = ["streamlit>=1.38", "plotly>=5.24"]
 
 [project.scripts]
 pindesk = "pindesk.cli:main"

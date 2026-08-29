@@ -1,12 +1,8 @@
-# Streamlit Community Cloud reads this file, not pyproject.toml directly.
-#
-# Split deliberately: `-e .` installs pindesk itself (dashboard.py does
-# `from pindesk.x import y`, so the package must be importable) plus its
-# core dependencies from pyproject.toml. streamlit and plotly are listed
-# explicitly rather than via the `[dashboard]` extra — `-e .[dashboard]`
-# deployed with streamlit present but plotly silently missing, which points
-# at extras-plus-editable-install being the fragile combination, not the
-# packages themselves.
+# Streamlit Community Cloud may read this file or pyproject.toml directly —
+# both now resolve to the same thing. streamlit and plotly moved from an
+# optional [dashboard] extra into pyproject.toml's core dependencies, since
+# the previous split (streamlit installed, plotly silently missing on two
+# consecutive deploys despite a verified-working local install) points at
+# the platform reading pyproject.toml's base deps rather than this file's
+# extras selector. No ambiguity left: -e . now pulls everything needed.
 -e .
-streamlit>=1.38
-plotly>=5.24

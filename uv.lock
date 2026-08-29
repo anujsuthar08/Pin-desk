@@ -925,12 +925,8 @@ dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pandas" },
-    { name = "python-dotenv" },
-]
-
-[package.optional-dependencies]
-dashboard = [
     { name = "plotly" },
+    { name = "python-dotenv" },
     { name = "streamlit" },
 ]
 
@@ -945,11 +941,10 @@ requires-dist = [
     { name = "groq", specifier = ">=1.7.0" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pandas", specifier = ">=2.2" },
-    { name = "plotly", marker = "extra == 'dashboard'", specifier = ">=5.24" },
+    { name = "plotly", specifier = ">=5.24" },
     { name = "python-dotenv", specifier = ">=1.0" },
-    { name = "streamlit", marker = "extra == 'dashboard'", specifier = ">=1.38" },
+    { name = "streamlit", specifier = ">=1.38" },
 ]
-provides-extras = ["dashboard"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=9.1.1" }]
